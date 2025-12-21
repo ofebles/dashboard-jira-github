@@ -2,6 +2,7 @@
   import "../app.css";
   import favicon from "$lib/assets/favicon.svg";
   import { facilitator, crypto, weather } from "$lib/data";
+  import * as Avatar from "$lib/components/ui/avatar";
   let { children } = $props();
 </script>
 
@@ -106,12 +107,16 @@
             ></path></svg
           >
         </div>
-        <!-- Replaced Image with Icon -->
-        <div
-          class="w-14 h-14 rounded-full bg-slate-200 border-2 border-white shadow-md relative z-10 flex items-center justify-center text-slate-500 font-bold text-lg"
+        <!-- Facilitator Avatar -->
+        <Avatar.Root
+          class="w-14 h-14 border-2 border-white shadow-md relative z-10"
         >
-          {facilitator.name.substring(0, 2).toUpperCase()}
-        </div>
+          <Avatar.Fallback
+            class="bg-slate-200 text-slate-500 font-bold text-lg"
+          >
+            {facilitator.name.substring(0, 2).toUpperCase()}
+          </Avatar.Fallback>
+        </Avatar.Root>
         <div class="relative z-10">
           <p
             class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1"

@@ -6,6 +6,8 @@
     CardTitle,
     CardContent,
   } from "$lib/components/ui/card";
+  import * as Avatar from "$lib/components/ui/avatar";
+  import { Badge } from "$lib/components/ui/badge";
 
   // Group tickets by status
   const openTickets = activeTickets.filter((t) => t.status === "open");
@@ -25,28 +27,52 @@
       <div class="p-4 border-b border-slate-100">
         <h3 class="font-bold text-slate-700 flex items-center justify-between">
           Open Tickets
-          <span
-            class="bg-red-50 px-2 py-0.5 rounded-full text-xs text-red-600 font-medium"
-            >{openTickets.length}</span
+          <Badge
+            variant="secondary"
+            class="bg-red-50 text-red-600 hover:bg-red-50 border-red-100"
           >
+            {openTickets.length}
+          </Badge>
         </h3>
       </div>
       <div class="flex-1 p-3 space-y-3 overflow-y-auto bg-slate-50/50">
         {#each openTickets as ticket}
           <div
-            class="bg-red-50 p-4 rounded-xl border border-red-100 hover:shadow-md transition-all cursor-pointer group"
+            class="bg-white p-4 rounded-xl border border-slate-200 hover:shadow-md transition-all cursor-pointer group"
           >
-            <div class="flex justify-between items-start mb-2">
-              <span class="text-xs font-bold text-red-800">{ticket.id}</span>
-              <div
-                class="w-6 h-6 rounded-full bg-red-200 flex items-center justify-center text-[0.6rem] font-bold text-red-800"
+            <div class="flex justify-between items-start mb-3">
+              <Badge
+                variant="outline"
+                class="text-[0.6rem] font-bold border-slate-200 bg-slate-50/50"
               >
-                U
-              </div>
+                {ticket.id}
+              </Badge>
+              {#if ticket.flag}
+                <span class="text-xs">🚩</span>
+              {/if}
             </div>
-            <p class="text-sm font-medium text-slate-700 leading-snug">
+            <p
+              class="text-[0.7rem] text-slate-600 leading-relaxed font-medium mb-4 line-clamp-2"
+            >
               {ticket.description}
             </p>
+            <div
+              class="flex items-center justify-between mt-auto pt-2 border-t border-slate-50"
+            >
+              <div class="flex -space-x-2">
+                <Avatar.Root
+                  class="w-6 h-6 border-2 border-white shadow-sm font-bold"
+                >
+                  <Avatar.Fallback
+                    class="bg-indigo-100 text-indigo-600 text-[0.6rem]"
+                    >U</Avatar.Fallback
+                  >
+                </Avatar.Root>
+              </div>
+              <div class="h-1.5 w-12 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-slate-300 rounded-full w-1/4"></div>
+              </div>
+            </div>
           </div>
         {/each}
       </div>
@@ -59,33 +85,52 @@
       <div class="p-4 border-b border-slate-100">
         <h3 class="font-bold text-slate-700 flex items-center justify-between">
           In Progress
-          <span
-            class="bg-yellow-50 px-2 py-0.5 rounded-full text-xs text-yellow-600 font-medium"
-            >{inProgressTickets.length}</span
+          <Badge
+            variant="secondary"
+            class="bg-amber-50 text-amber-600 hover:bg-amber-50 border-amber-100"
           >
+            {inProgressTickets.length}
+          </Badge>
         </h3>
       </div>
       <div class="flex-1 p-3 space-y-3 overflow-y-auto bg-slate-50/50">
         {#each inProgressTickets as ticket}
           <div
-            class="bg-[#FFF8DD] p-4 rounded-xl border border-yellow-100 hover:shadow-md transition-all cursor-pointer group relative"
+            class="bg-white p-4 rounded-xl border border-slate-200 border-l-4 border-l-amber-400 hover:shadow-md transition-all cursor-pointer group relative"
           >
-            <div class="flex justify-between items-start mb-2">
-              <span class="text-xs font-bold text-amber-700">{ticket.id}</span>
-              <div class="flex items-center gap-2">
-                {#if ticket.flag}
-                  <span class="text-red-500">🚩</span>
-                {/if}
-                <div
-                  class="w-6 h-6 rounded-full bg-yellow-200 flex items-center justify-center text-[0.6rem] font-bold text-yellow-800"
-                >
-                  U
-                </div>
-              </div>
+            <div class="flex justify-between items-start mb-3">
+              <Badge
+                variant="outline"
+                class="text-[0.6rem] font-bold border-slate-200 bg-slate-50/50"
+              >
+                {ticket.id}
+              </Badge>
+              {#if ticket.flag}
+                <span class="text-xs">🚩</span>
+              {/if}
             </div>
-            <p class="text-sm font-medium text-slate-700 leading-snug">
+            <p
+              class="text-[0.7rem] text-slate-600 leading-relaxed font-medium mb-4 line-clamp-2"
+            >
               {ticket.description}
             </p>
+            <div
+              class="flex items-center justify-between mt-auto pt-2 border-t border-slate-50"
+            >
+              <div class="flex -space-x-2">
+                <Avatar.Root
+                  class="w-6 h-6 border-2 border-white shadow-sm font-bold"
+                >
+                  <Avatar.Fallback
+                    class="bg-amber-100 text-amber-600 text-[0.6rem]"
+                    >U</Avatar.Fallback
+                  >
+                </Avatar.Root>
+              </div>
+              <div class="h-1.5 w-12 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-amber-400 rounded-full w-3/4"></div>
+              </div>
+            </div>
           </div>
         {/each}
       </div>
@@ -98,33 +143,52 @@
       <div class="p-4 border-b border-slate-100">
         <h3 class="font-bold text-slate-700 flex items-center justify-between">
           To Review
-          <span
-            class="bg-blue-50 px-2 py-0.5 rounded-full text-xs text-blue-600 font-medium"
-            >{toReviewTickets.length}</span
+          <Badge
+            variant="secondary"
+            class="bg-blue-50 text-blue-600 hover:bg-blue-50 border-blue-100"
           >
+            {toReviewTickets.length}
+          </Badge>
         </h3>
       </div>
       <div class="flex-1 p-3 space-y-3 overflow-y-auto bg-slate-50/50">
         {#each toReviewTickets as ticket}
           <div
-            class="bg-blue-50 p-4 rounded-xl border border-blue-100 hover:shadow-md transition-all cursor-pointer group"
+            class="bg-white p-4 rounded-xl border border-slate-200 border-l-4 border-l-blue-400 hover:shadow-md transition-all cursor-pointer group"
           >
-            <div class="flex justify-between items-start mb-2">
-              <span class="text-xs font-bold text-blue-800">{ticket.id}</span>
-              <div class="flex items-center gap-2">
-                {#if ticket.flag}
-                  <span class="text-red-500">🚩</span>
-                {/if}
-                <div
-                  class="w-6 h-6 rounded-full bg-blue-200 flex items-center justify-center text-[0.6rem] font-bold text-blue-800"
-                >
-                  U
-                </div>
-              </div>
+            <div class="flex justify-between items-start mb-3">
+              <Badge
+                variant="outline"
+                class="text-[0.6rem] font-bold border-slate-200 bg-slate-50/50"
+              >
+                {ticket.id}
+              </Badge>
+              {#if ticket.flag}
+                <span class="text-xs">🚩</span>
+              {/if}
             </div>
-            <p class="text-sm font-medium text-slate-700 leading-snug">
+            <p
+              class="text-[0.7rem] text-slate-600 leading-relaxed font-medium mb-4 line-clamp-2"
+            >
               {ticket.description}
             </p>
+            <div
+              class="flex items-center justify-between mt-auto pt-2 border-t border-slate-50"
+            >
+              <div class="flex -space-x-2">
+                <Avatar.Root
+                  class="w-6 h-6 border-2 border-white shadow-sm font-bold"
+                >
+                  <Avatar.Fallback
+                    class="bg-blue-100 text-blue-600 text-[0.6rem]"
+                    >U</Avatar.Fallback
+                  >
+                </Avatar.Root>
+              </div>
+              <div class="h-1.5 w-12 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-blue-400 rounded-full w-full"></div>
+              </div>
+            </div>
           </div>
         {/each}
       </div>
@@ -205,12 +269,15 @@
               <div
                 class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity"
               >
-                <span class="bg-red-500 text-white px-1 rounded text-[0.6rem]"
-                  >Open: {team.open}</span
+                <Badge
+                  variant="destructive"
+                  class="px-1 rounded text-[0.6rem] py-0"
+                  >Open: {team.open}</Badge
                 >
-                <span
-                  class="bg-yellow-500 text-white px-1 rounded text-[0.6rem]"
-                  >In Progress: {team.inProgress}</span
+                <Badge
+                  variant="secondary"
+                  class="bg-yellow-500 text-white px-1 rounded text-[0.6rem] py-0 border-none hover:bg-yellow-600"
+                  >In Progress: {team.inProgress}</Badge
                 >
               </div>
             </div>
@@ -227,7 +294,7 @@
 
     <!-- Metrics Table -->
     <Card class="bg-white/60 border-white/60 overflow-hidden">
-      <table class="w-full text-xs text-center">
+      <table class="w-full text-xs text-center border-collapse">
         <thead class="bg-white/50 border-b border-slate-200">
           <tr>
             <th class="py-2 px-2 text-slate-500 font-bold"></th>
@@ -253,19 +320,5 @@
         </tbody>
       </table>
     </Card>
-  </div>
-</div>
-
-<!-- Footer StatsOverlay -->
-<div
-  class="fixed bottom-8 left-1/2 -translate-x-1/2 flex gap-12 text-center pointer-events-none"
->
-  <div>
-    <p class="text-sm font-medium text-slate-500 mb-1">Testing Tickets</p>
-    <h4 class="text-3xl font-bold text-slate-800">15</h4>
-  </div>
-  <div>
-    <p class="text-sm font-medium text-slate-500 mb-1">Done Tickets</p>
-    <h4 class="text-3xl font-bold text-slate-800">19</h4>
   </div>
 </div>
