@@ -1,38 +1,54 @@
-# sv
+# DevDash: Team Velocity Dashboard
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A modern, centralized dashboard designed to track engineering team performance by integrating data from **Jira** and **GitHub**. It provides a real-time overview of active sprints, pull request status, and development velocity.
 
-## Creating a project
+![Dashboard Preview](https://via.placeholder.com/1200x600?text=DevDash+Preview)
 
-If you're seeing this, you've probably already done this step. Congrats!
+## 🚀 Features
 
-```sh
-# create a new project in the current directory
-npx sv create
+- **KPI Overview**: Instant visibility into Active Sprints, Open PRs, Blockers, and Team Velocity.
+- **Velocity Tracking**: Visual charts tracking commits and ticket completion over time.
+- **Activity Feed**: Real-time stream of team actions (merged PRs, ticket transitions).
+- **Responsive Design**: Built with a mobile-first approach using Tailwind CSS.
+- **Modular Architecture**: Ready to connect with real Jira and GitHub APIs.
 
-# create a new project in my-app
-npx sv create my-app
-```
+## 🛠 Tech Stack
 
-## Developing
+- **Framework**: [SvelteKit](https://kit.svelte.dev/) (TypeScript)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Package Manager**: pnpm
 
-Once you've created a project and installed dependencies with `pnpm install`, start a development server:
+## 📦 Getting Started
 
-```sh
-pnpm dev
+### Prerequisites
+- Node.js (v18+)
+- pnpm (`npm install -g pnpm`)
 
-# or start the server and open the app in a new browser tab
-pnpm dev -- --open
-```
+### Installation
 
-## Building
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/ofebles/dashboard-jira-github.git
+   cd dashboard-jira-github
+   ```
 
-To create a production version of your app:
+2. Install dependencies:
+   ```bash
+   pnpm install
+   ```
 
-```sh
-pnpm build
-```
+3. Start the development server:
+   ```bash
+   pnpm dev -- --open
+   ```
 
-You can preview the production build with `pnpm preview`.
+## 🔮 Roadmap
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+- [ ] Connect to real Jira API (Oauth 2.0).
+- [ ] Connect to GitHub API (Octokit).
+- [ ] Add authentication (Auth.js).
+- [ ] Dark mode toggle.
+
+## 📄 License
+
+This project is licensed under the MIT License.
