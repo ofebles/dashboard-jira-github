@@ -1,6 +1,6 @@
 # DevDash: Team Velocity Dashboard
 
-A modern, centralized dashboard designed to track engineering team performance by integrating data from **Jira** and **GitHub**. It provides a real-time overview of active sprints, pull request status, and development velocity.
+A modern, centralized dashboard designed to help engineering teams track their performance by integrating data from **Jira** and **GitHub**. It provides a real-time overview of active sprints, pull request status, and development velocity.
 
 ![Dashboard Preview](https://via.placeholder.com/1200x600?text=DevDash+Preview)
 
@@ -44,7 +44,7 @@ A modern, centralized dashboard designed to track engineering team performance b
 
 ## 🔮 Roadmap
 
-- [ ] Connect to real Jira API (Oauth 2.0).
+- [ ] Connect to real Jira API (OAuth 2.0).
 - [ ] Connect to GitHub API (Octokit).
 - [ ] Add authentication (Auth.js).
 - [ ] Dark mode toggle.
